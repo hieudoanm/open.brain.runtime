@@ -1,0 +1,35 @@
+{
+  "name": "@open.brain.runtime/workspace",
+  "version": "0.0.1",
+  "private": true,
+  "description": "open brain runtime - run brain foundation models locally",
+  "license": "MIT",
+  "author": {
+    "name": "hieudoanm",
+    "email": "hieu.doan.professional@gmail.com",
+    "url": "https://hieudoanm.github.io"
+  },
+  "packageManager": "pnpm@12.29.0",
+  "engines": {
+    "node": "26.15.0"
+  },
+  "scripts": {
+    "dev": "pnpm --filter @open.brain.runtime/landing dev",
+    "lint": "pnpm --filter @open.brain.runtime/landing lint",
+    "build": "pnpm --filter @open.brain.runtime/landing build",
+    "format": "pnpm --filter @open.brain.runtime/landing format",
+    "typecheck": "pnpm --filter @open.brain.runtime/landing typecheck",
+    "prepare": "husky || true"
+  },
+  "devDependencies": {
+    "@commitlint/cli": "21.3.0",
+    "@commitlint/config-conventional": "21.3.0",
+    "husky": "9.1.7",
+    "lint-staged": "17.7.0",
+    "prettier": "3.10.2",
+    "prettier-plugin-tailwindcss": "0.8.1"
+  },
+  "lint-staged": {
+    "*.{js,jsx,ts,tsx,mjs,cjs,json,jsonc,md,mdx,css,scss,html,yml,yaml}": "prettier --cache --write"
+  }
+}

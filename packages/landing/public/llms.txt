@@ -1,0 +1,36 @@
+# open brain runtime (obr)
+
+> Run multiple brain foundation models locally — the Ollama experience for EEG, MEG, iEEG, fMRI and fNIRS. One CLI, one Python SDK, one local REST API.
+
+- Repository: https://github.com/hieudoanm/open.brain.runtime
+- Site: https://hieudoanm.github.io/open.brain.runtime/
+- Package: `open-brain-runtime` on PyPI (Python ≥ 3.12)
+
+## Install
+
+- `uv tool install 'open-brain-runtime[hf,models,braindecode]'` — recommended
+- `pip install 'open-brain-runtime[hf,models,braindecode]'`
+- Optional extras: `hf`, `models`, `braindecode`, `universal-brain`, `brainof`, `brainlm`, `serve`, `sdk`, `dev`
+
+## CLI commands
+
+- `obr search [query]` — search the model registry (`--json`)
+- `obr pull <id>` — download weights to `~/.open-brain/models/`
+- `obr list` / `obr show <id>` / `obr inspect <id>` — installed models, manifests, adapter info
+- `obr run <id> -i <file> -m <modality>` — encode a recording (`-c` channels, `-d` device, `--json`)
+- `obr ps` / `obr rm <id>` — loaded models, delete installed model
+- `obr serve` — local REST API on `127.0.0.1:11435` (`[serve]` extra)
+
+## Models
+
+Ten foundation models: universal-brain (eeg/meg/ieeg/fnirs/fmri), brainof (eeg/meg/fmri), labram, brainomni, cbramod, biot, bendr (eeg), brainbert, brant (ieeg), brainlm (fmri). All support the `encode` capability. See `/models/` for the catalog.
+
+## Docs
+
+- `/docs/quickstart/` — install and first run
+- `/docs/cli/` — full CLI reference
+- `/docs/sdk/` — Python SDK (`BrainRuntime`, `BrainClient`)
+- `/docs/api/` — REST API endpoints
+- `/docs/models/` — manifests, adapters, adding models
+- `/docs/formats/` — supported recording formats
+- `/docs/provenance/` — reproducibility records

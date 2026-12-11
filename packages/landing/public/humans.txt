@@ -1,0 +1,9 @@
+/* TEAM */
+Project: open brain runtime — run brain foundation models locally
+Site: https://hieudoanm.github.io/open.brain.runtime/
+Source: https://github.com/hieudoanm/open.brain.runtime
+
+/* SITE */
+Last update: 2026/12/11
+Language: English
+Doctype: HTML5
