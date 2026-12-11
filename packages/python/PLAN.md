@@ -1,16 +1,16 @@
-# Build Open Brain Runtime (`open.brain.runtime`)
+# Build OBrian (`obrian`)
 
 ## 1. Project vision
 
-Build **Open Brain Runtime**, an open-source local runtime for installing, managing, loading and running brain foundation models through a consistent developer interface.
+Build **OBrian**, an open-source local runtime for installing, managing, loading and running brain foundation models through a consistent developer interface.
 
-Project name: `open.brain.runtime`
+Project name: `obrian`
 
 Suggested Python package: `open_brain_runtime`
 
-Suggested CLI command: `obr`
+Suggested CLI command: `obrian`
 
-GitHub repository: `open.brain.runtime`
+GitHub repository: `obrian`
 
 ### Core idea
 
@@ -25,7 +25,7 @@ Ollama makes working with LLMs straightforward:
 - Expose a local API.
 - Integrate models into applications.
 
-Open Brain Runtime should provide the equivalent experience for brain foundation models.
+OBrian should provide the equivalent experience for brain foundation models.
 
 A neuroscience researcher should not need to understand the internal implementation of every model, manually clone multiple repositories, resolve complicated dependencies or write custom checkpoint-loading code just to perform inference.
 
@@ -33,7 +33,7 @@ They should be able to install a model, provide compatible brain data and obtain
 
 ### Positioning
 
-Open Brain Runtime is NOT:
+OBrian is NOT:
 
 - A new brain foundation model.
 - A replacement for PyTorch.
@@ -123,7 +123,7 @@ The runtime should clearly report which device is being used.
 Implement the application as modular Python packages.
 
 ```text
-open-brain-runtime/
+obrian/
 ├── pyproject.toml
 ├── README.md
 ├── LICENSE
@@ -316,7 +316,7 @@ artifacts:
     repository: facebook/universal-brain-base
 
 requirements:
-  python: ">=3.12"
+  python: '>=3.12'
   dependencies:
     - torch
     - numpy
@@ -360,13 +360,13 @@ Provide an Ollama-inspired model lifecycle.
 Expected commands:
 
 ```bash
-obr search
-obr pull universal-brain
-obr list
-obr show universal-brain
-obr inspect universal-brain
-obr rm universal-brain
-obr ps
+obrian search
+obrian pull universal-brain
+obrian list
+obrian show universal-brain
+obrian inspect universal-brain
+obrian rm universal-brain
+obrian ps
 ```
 
 ### Model storage
@@ -376,7 +376,7 @@ Use a predictable user data directory.
 Example:
 
 ```text
-~/.open-brain/
+~/.obrian/
 ├── config.yaml
 ├── models/
 │   ├── registry.json
@@ -557,7 +557,7 @@ Create a common inference interface.
 Example:
 
 ```python
-from open_brain_runtime import BrainRuntime
+from obrian import BrainRuntime
 
 runtime = BrainRuntime()
 
@@ -609,29 +609,29 @@ Aim for the simplicity of Ollama.
 ### Commands
 
 ```bash
-obr --help
+obrian --help
 
-obr version
+obrian version
 
-obr search
+obrian search
 
-obr pull universal-brain
+obrian pull universal-brain
 
-obr list
+obrian list
 
-obr show universal-brain
+obrian show universal-brain
 
-obr inspect universal-brain
+obrian inspect universal-brain
 
-obr run universal-brain --input recording.fif --task encode
+obrian run universal-brain --input recording.fif --task encode
 
-obr ps
+obrian ps
 
-obr stop universal-brain
+obrian stop universal-brain
 
-obr rm universal-brain
+obrian rm universal-brain
 
-obr serve
+obrian serve
 ```
 
 These commands describe the intended interface. Implement only commands that have working underlying functionality.
@@ -639,7 +639,7 @@ These commands describe the intended interface. Implement only commands that hav
 ### Example output
 
 ```text
-$ obr list
+$ obrian list
 
 NAME              VERSION    SIZE       STATUS
 universal-brain   base       1.2 GB     installed
@@ -738,7 +738,7 @@ Provide a clean Python interface.
 Example:
 
 ```python
-from open_brain_runtime import BrainRuntime
+from obrian import BrainRuntime
 
 runtime = BrainRuntime()
 
@@ -897,13 +897,13 @@ Deliverable: real local inference.
 
 Implement:
 
-- `obr pull`
-- `obr list`
-- `obr show`
-- `obr inspect`
-- `obr run`
-- `obr ps`
-- `obr rm`
+- `obrian pull`
+- `obrian list`
+- `obrian show`
+- `obrian inspect`
+- `obrian run`
+- `obrian ps`
+- `obrian rm`
 
 Deliverable: an Ollama-inspired local developer experience.
 
@@ -917,7 +917,7 @@ Implement:
 - Python SDK.
 - API documentation.
 
-Deliverable: integrate Open Brain Runtime into another application.
+Deliverable: integrate OBrian into another application.
 
 ### Phase 6 — Second model adapter
 
@@ -962,7 +962,7 @@ Design for future integration, but do not implement these before the core runtim
 The first meaningful release should satisfy all of the following:
 
 1. The project installs through `uv`.
-2. The `obr` command works.
+2. The `obrian` command works.
 3. The user can inspect available model metadata.
 4. The user can download and manage an officially available model checkpoint.
 5. The user can load a supported model locally.
@@ -979,15 +979,15 @@ The first meaningful release should satisfy all of the following:
 A successful demonstration should look like:
 
 ```bash
-uv tool install open-brain-runtime
+uv tool install obrian
 
-obr pull universal-brain
+obrian pull universal-brain
 
-obr list
+obrian list
 
-obr show universal-brain
+obrian show universal-brain
 
-obr run universal-brain \
+obrian run universal-brain \
     --input ./recording.fif \
     --modality eeg \
     --task encode
